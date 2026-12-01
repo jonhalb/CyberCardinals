@@ -5,5 +5,5 @@
 set -euo pipefail
 mkdir -p docs/demo
 STAMP=$(date +%Y%m%d-%H%M)
-script -q -c "scripts/clean_checkout_test.sh" "docs/demo/clean_checkout_${STAMP}.log"
+script -q -e -c "bash scripts/clean_checkout_test.sh" "docs/demo/clean_checkout_${STAMP}.log"
 echo "saved docs/demo/clean_checkout_${STAMP}.log"
