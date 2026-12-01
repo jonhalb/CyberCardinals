@@ -68,7 +68,10 @@ a Gmail graph. The lowest attack score (3.71) is below the highest benign test s
 overlap: 40 attacks fall under the threshold and 3 benign graphs go over it. The model still ranks attacks high (AUC from
 scores 0.961); the threshold rule decides the hard numbers. Ranked reasons: [Gap Explanation](Gap-Explanation).
 
-Seeds 0-4 and the authors' seed 12345: pending M3-05 (`results/seeds_summary.md`).
+**Over seeds 0-4 and the authors' seed 12345** (from `results/seeds_summary.md`): TP 17 to 71 (mean 45.3), recall
+0.170 to 0.710 (mean 0.453), score AUC 0.912 to 0.994 (mean 0.959). All six seeds are a documented divergence, and in
+every seed some attack graph scores below some benign test graph, so no threshold could reach 100 / 375 / 0 / 0. The
+result is not down to one unlucky seed; seed 0 is in the upper half of the range.
 
 ### The authors' variant (ablation, not the headline)
 
