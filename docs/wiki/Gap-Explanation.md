@@ -89,7 +89,31 @@ the first epoch (loss 1.87459 vs 1.873058; final 0.680394 vs 0.682085). The like
 numbers in a different order each run; we have not proven it. The same seed on Aaliyah's laptop (8 threads) gave
 TP 58, TN 375, FP 0, FN 42 (`results/reproduction-amoorefi/`).
 
-<!-- SEEDS: filled in from results/seeds_summary.md once make seeds finishes -->
+**Six seeds of Version A** (0, 1, 2, 3, 4 and 12345; same code, data, split and threshold rule;
+`results/seeds_summary.md`, made by `python -m kairos_repro.eval.seeds`):
+
+| Seed | TP | TN | FP | FN | Accuracy | AUC (scores) | Attack margin | Benign margin |
+|---|---|---|---|---|---|---|---|---|
+| 0 (headline) | 60 | 372 | 3 | 40 | 0.909 | 0.961 | -0.324 | -0.045 |
+| 1 | 38 | 366 | 9 | 62 | 0.851 | 0.931 | -0.279 | -0.093 |
+| 2 | 84 | 370 | 5 | 16 | 0.956 | 0.991 | -0.313 | -0.067 |
+| 3 | 88 | 372 | 3 | 12 | 0.968 | 0.994 | -0.212 | -0.086 |
+| 4 | 57 | 373 | 2 | 43 | 0.905 | 0.974 | -0.271 | -0.092 |
+| 12345 | 5 | 373 | 2 | 95 | 0.796 | 0.896 | -0.580 | -0.037 |
+| **Mean (sd)** | **55.3 (30.8)** | 371.0 (2.7) | 4.0 (2.7) | 44.7 (30.8) | 0.898 (0.065) | 0.958 (0.038) | -0.330 | -0.070 |
+| Paper | 100 | 375 | 0 | 0 | 1.000 | | | |
+
+What the seeds show:
+
+1. **No seed reproduces the paper.** 0 of 6 match 100 / 375 / 0 / 0. Every seed both misses attacks and raises false
+   alarms (both margins are negative in every row), so the gap is not bad luck.
+2. **The number of attacks caught swings from 5 to 88.** The ranking is fairly stable (AUC from scores 0.896 to
+   0.994), but the 0/1 result is not: a small shift in where the highest benign validation graph lands moves the
+   threshold across the attack band. This supports explanation 2: the threshold rule, not only the model, decides
+   Version A's result.
+3. **Seed 0, our headline, is close to the mean** (60 vs 55.3), so the headline is a typical run, not a lucky or
+   unlucky one. With an sd of 30.8 attacks, any single Version A number should be read as "roughly half the attacks".
+4. Version B was run with seed 0 only; its seed spread is not measured.
 
 ### 5. Unstated settings that may matter but were not tested
 
@@ -122,7 +146,7 @@ these is used by the Table 4 StreamSpot row, so none explains this gap.
 
 | Question | Experiment |
 |---|---|
-| Is the objective the whole story? | Version A and B over all seeds (in progress, M3-05 for Version A) |
+| Is the objective the whole story? | Version B over the same six seeds (Version A done, M3-05) |
 | Is it the cold-start effect? | Per-edge errors for first-seen vs already-seen nodes, a few GMail and attack graphs |
 | How much is the threshold? | The same scores under one or two other validation-only threshold rules, reported as a labelled sensitivity table |
 | Is the variation only thread order? | Retrain with one thread twice and compare the losses |
