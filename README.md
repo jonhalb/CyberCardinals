@@ -7,18 +7,22 @@ TP=100 TN=375 FP=0 FN=0, with precision, recall, accuracy and AUC all 1.000, usi
 120 validation graphs and 475 test graphs with one time window per graph. We rebuilt the pipeline ourselves and try to get those numbers again.
 
 ## Result
-Status: **not yet run.** This table is filled from `results/paper_faithful/comparison_seed0.md` by story M4-06.
+**Documented divergence.** Built the way the paper describes it, our model does not reproduce the paper's perfect row.
+Built the way the authors' published code does it, it does. Details and ranked reasons: Wiki page Gap Explanation.
 
-| Metric | Paper (Table 4) | Ours (paper-faithful, seed 0) | Difference |
-|---|---|---|---|
-| TP / TN / FP / FN | 100 / 375 / 0 / 0 | TBD | TBD |
-| Precision | 1.000 | TBD | TBD |
-| Recall | 1.000 | TBD | TBD |
-| Accuracy | 1.000 | TBD | TBD |
-| AUC | 1.000 | TBD | TBD |
+| | TP | TN | FP | FN | Precision | Recall | Accuracy | AUC (0/1) | AUC (scores) |
+|---|---|---|---|---|---|---|---|---|---|
+| Paper (Table 4, Manzoor et al.) | 100 | 375 | 0 | 0 | 1.000 | 1.000 | 1.000 | 1.000 | |
+| **Ours, Version A: method in the paper (headline, seed 0)** | **60** | **372** | **3** | **40** | 0.952 | 0.600 | 0.909 | 0.796 | 0.961 |
+| Ours, Version A over seeds 0-4 and 12345 (mean, range) | 55.3 (5 to 88) | 371.0 | 4.0 | 44.7 | | 0.553 | 0.898 | 0.771 | 0.958 |
+| Ours, Version B: method in the authors' code (ablation, seed 0) | 100 | 375 | 0 | 0 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Baseline B1: edge-type histogram distance | 97 | 375 | 0 | 3 | 1.000 | 0.970 | 0.994 | 0.985 | 1.000 |
+| Baseline B0: do nothing | 0 | 375 | 0 | 100 | 0.000 | 0.000 | 0.789 | 0.500 | 0.500 |
 
-Baselines on the same split (`results/baselines/`): do-nothing accuracy is 375/475 = 0.789 by construction; histogram-distance: TBD.
-Where we differ and why: see the Wiki report (`docs/wiki/` holds its source).
+Sources: `results/paper_faithful/comparison_seed0.md`, `results/seeds_summary.md`, `results/authors_variant/comparison_seed0.md`,
+`results/baselines/*/comparison_seed0.md`. Figure: `results/figures/scores_seed0.png`.
+No seed of Version A matches the paper (0 of 6), and training is not bit-for-bit repeatable even on one machine
+(see the Gap Explanation page). A simple edge-type histogram beats Version A.
 
 ## Reproduce it
 ```bash
@@ -63,8 +67,8 @@ Story points come from the Project board; `scripts/contribution_table.py` recomp
 <!-- CONTRIB:START -->
 | Member | Stories done | Points earned | Points planned | Share of earned points |
 |---|---|---|---|---|
-| Jonas | 6 | 26 | 29 | 46.4% |
-| Emiliano | 6 | 23 | 30 | 41.1% |
-| Aaliyah | 2 | 7 | 27 | 12.5% |
-| **Team** | 14 | 56 | 86 | 100% |
+| Jonas | 6 | 26 | 29 | 34.2% |
+| Emiliano | 6 | 23 | 30 | 30.3% |
+| Aaliyah | 9 | 27 | 27 | 35.5% |
+| **Team** | 21 | 76 | 86 | 100% |
 <!-- CONTRIB:END -->
