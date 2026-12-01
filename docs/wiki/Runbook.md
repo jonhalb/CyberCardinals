@@ -88,7 +88,7 @@ At the end it prints the headline table. The same table is saved in **`results/p
 paper's 100 / 375 / 0 / 0. **Your numbers will probably not match exactly.** Training is not yet exactly repeatable:
 the same code and seed on the same computer gives slightly different models from run to run (we are working on a fix).
 For how much the counts move from one trained model to another, see the six seeds in `results/seeds_summary.md`
-(TP from 17 to 71). The data and baseline steps do give the same result every time.
+(TP from 5 to 88). The data and baseline steps do give the same result every time.
 Write down the numbers you get in "Tester's notes" below.
 What the numbers mean: [Claim and Result](Claim-and-Result).
 
