@@ -137,7 +137,9 @@ these is used by the Table 4 StreamSpot row, so none explains this gap.
 
 ## What was not attempted
 
-- Running the authors' own repository on our split (M3-07). <!-- EMILIANO: replace with the outcome or "not attempted, because ..." -->
+- Running the authors' own repository on our split (M3-07): started but not completed. Their code needs more than
+  20 GB of RAM on our split (it was killed at about 15.6 GB RAM plus 4 GB swap on a 16 GB laptop), so we report no
+  result for it (track X). D-25 stays based on reading their `preprocess.py`, not on running it.
 - An edge-by-edge test of explanation 3: save each edge's error and compare edges that touch a first-seen node with
   all other edges.
 - Deterministic training (one thread, or PyTorch's deterministic mode) to remove the run-to-run difference.
