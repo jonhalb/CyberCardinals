@@ -1,0 +1,24 @@
+{
+  "config": "paper_faithful",
+  "seed": 1,
+  "quick": false,
+  "epochs": 10,
+  "train_graphs": [
+    0,
+    100,
+    200,
+    400,
+    500
+  ],
+  "max_batches_per_graph": null,
+  "batch_size": 1024,
+  "lr": 0.0001,
+  "seconds_total": 412.0,
+  "first_epoch_loss": 1.873668,
+  "last_epoch_loss": 0.68788,
+  "git_commit": "5b1584a",
+  "python": "3.9.23",
+  "torch": "1.13.1+cpu",
+  "torch_threads": 6,
+  "pythonhashseed": "0"
+}

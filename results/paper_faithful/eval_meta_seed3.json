@@ -1,0 +1,11 @@
+{
+  "config": "paper_faithful",
+  "seed": 3,
+  "threshold": 4.136998301933929,
+  "threshold_set_by_validation_graph": 113,
+  "graphs_scored": 595,
+  "seconds": 801.2,
+  "lowest_attack_score": 3.791395906566156,
+  "highest_benign_test_score": 4.175098928334569,
+  "graph_score_rule": "mean_of_errors_above_mean_plus_sd"
+}
