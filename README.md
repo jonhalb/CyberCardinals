@@ -49,17 +49,6 @@ make unit                                              # unit tests
 `src/kairos_repro/data` data pipeline · `model` our KAIROS model · `baselines` · `eval` metrics and comparison ·
 `configs/` paper-faithful and authors' variant settings · `docs/backlog.csv` the user stories behind the board.
 
-## Team checklist (course admin, not stories)
-These are chores, so they are tracked here and not on the board. Tick each one when it is done.
-
-- [ ] Repo, board and Wiki links submitted on Canvas; `gdparra-edu` and `cyberknowledge` added as collaborators
-- [ ] Commit-approach vote, shared weekly hours and meeting time recorded in `docs/team.md`
-- [ ] Proposal corrections in `docs/proposal_corrections.md` applied
-- [ ] Real dates from Canvas filled into `docs/schedule.md` and the milestones
-- [ ] Wiki sidebar published from `docs/wiki/_Sidebar.md`
-- [ ] Each member's presentation section built and rehearsed (Jonas, Emiliano, Aaliyah); everyone can explain their own number
-- [ ] Timed dry run under 15 minutes; fallback recording plays offline
-
 ## Individual Contribution Summary Table
 Story points come from the Project board; `scripts/contribution_table.py` recomputes this from `docs/backlog.csv`
 (keep its `status` column in step with the board). Commits are individual, per `docs/team.md`.
