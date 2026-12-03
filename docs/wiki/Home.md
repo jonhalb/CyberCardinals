@@ -27,7 +27,7 @@ fake ones), the same pipeline gets the paper's 100 / 375 / 0 / 0. So the paper's
 the authors' code, not by the method in the paper's text. A simple edge-type histogram baseline beats our
 paper-faithful model.
 
-<!-- TODO before Dec 2: add the seed range from results/seeds_summary.md (M3-05) once it is committed. -->
+Over 6 seeds (0 to 4 and 12345) the paper-faithful model gets TP 5 to 88 (mean 55.3), never the 100 reported in the paper. Details: `results/seeds_summary.md`.
 
 ## Read in this order
 
